@@ -16,10 +16,10 @@ function switchTab(event, tabId) {
 document.addEventListener('DOMContentLoaded', () => {
     const topGallerySwiper = new Swiper('.top-gallery-swiper', {
         loop: true,
-        speed: 700,
+        speed: 500,                  /* 切り替え速度を少し早めに (700 -> 500) */
         autoplay: {
-            delay: 5000,
-            disableOnInteraction: true,
+            delay: 3000,
+            disableOnInteraction: false, 
         },
         pagination: {
             el: '.swiper-pagination',
