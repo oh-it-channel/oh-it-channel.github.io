@@ -332,6 +332,11 @@ document.addEventListener('DOMContentLoaded', () => {
             images: ["./index_image/shop/11-nitori/1.jpg"]
             /* images: ["./index_image/shop/11-nitori/1.jpg", "./index_image/shop/11-nitori/ニトリモール内部.jpg", "./index_image/shop/11-nitori/ニトリモール内部2.jpg"] */
         },
+        "mandai": {
+            title: "万代 枚方高野道店",
+            description: "新鮮な食材からお惣菜、日用品まで幅広く揃うスーパーマーケット。<br>毎日の食料品の買い出しに便利で、お弁当やお惣菜も充実しているため、一人暮らしの学生にも嬉しいお店です！<br><br>住所：<a href='https://maps.app.goo.gl/GrG33bD9UkCp4Avv9' target='_blank' rel='noopener noreferrer'>〒573-1131 大阪府枚方市高野道1丁目23-10</a>",
+            images: ["./index_image/shop/12-mandai/1.jpg"]
+        },
 
     };
 
