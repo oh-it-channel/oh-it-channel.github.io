@@ -406,17 +406,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeModal = () => {
         modal.classList.remove('is-active');
         modalMask.classList.remove('is-active');
-        if (pageBackContainer) {
-            pageBackContainer.classList.remove('is-active');
-        }
         if (modalSwiper) modalSwiper.autoplay.stop();
 
-        // ▼ 追加：すべてのマーカーから水色状態（active）を解除する
+        // ▼ すべてのマーカーから水色状態（active）を解除する
         markers.forEach(marker => {
             marker.classList.remove('active');
         });
 
-        // ▼ 追加：ボタンの選択状態（フォーカス）を強制的に解除する
+        // ▼ ボタンの選択状態（フォーカス）を強制的に解除する
         if (document.activeElement) {
             document.activeElement.blur();
         }
