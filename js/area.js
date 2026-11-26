@@ -303,23 +303,20 @@ document.addEventListener('DOMContentLoaded', () => {
             title: "コスモス",
             description: "安さと品揃えが魅力のドラッグストア。<br>温めるだけの冷凍お弁当やラーメンなどが豊富に揃い、手軽に済ませたい毎日の食事に重宝しています！<br><br>住所：<a href='https://maps.app.goo.gl/8qK6UpcyUAzMy2Kz5' target='_blank' rel='noopener noreferrer'>〒573-0171 大阪府枚方市北山1丁目23-1</a>",
             images: ["./index_image/shop/7-cosmos/1.jpg"]
-            /* images: ["./index_image/shop/7-cosmos/1.jpg", "./index_image/shop/7-cosmos/2.jpg", "./index_image/shop/7-cosmos/3.JPG"] */
         },
         "yottette": {
             title: "よってって",
             description: "「新鮮・安心・安価」な農水産物が豊富に揃う直売所。<br>生産者直送の旬の野菜や果物、鮮魚まで幅広く並ぶ人気の市場です！<br><br>住所：<a href='https://maps.app.goo.gl/ycav86aDtXRpg9fa6' target='_blank' rel='noopener noreferrer'>〒573-0171 大阪府枚方市北山1丁目23-2</a>",
             images: ["./index_image/shop/8-yottette/1.jpg"]
-            /* images: ["./index_image/shop/8-yottette/1.jpg", "./index_image/shop/8-yottette/2.jpg", "./index_image/shop/8-yottette/3.jpg"]*/
         },
         "campus-OIT": {
             title: "大阪工業大学 枚方キャンパス",
             description: "",
             media: [
-                    { type: "image", src: "./index_image/shop/9-OIT/1.jpg" },
-                    // YouTubeの動画ID（URLの「v=XXXXX」の部分）を指定
-                    { type: "youtube", id: "fgFFb0HRSOU" },
-                    { type: "youtube", id: "zJSGQadtzNk" }
-                ] 
+                { type: "image", src: "./index_image/shop/9-OIT/1.jpg" },
+                { type: "youtube", id: "fgFFb0HRSOU" },
+                { type: "youtube", id: "zJSGQadtzNk" }
+            ]
         },
         "tosa-shokudo": {
             title: "土佐食堂",
@@ -330,14 +327,12 @@ document.addEventListener('DOMContentLoaded', () => {
             title: "ニトリモール 枚方店",
             description: "ニトリやヤマダ電機、くら寿司など多彩な店舗が並ぶ大型モール。<br>ファッション、生活用品から飲食店まで幅広く揃い、買い物もランチもまとめて楽しめます！<br><br>住所：<a href='https://maps.app.goo.gl/JmVprFZFvUsyGWnB6' target='_blank' rel='noopener noreferrer'>〒573-0171 大阪府枚方市北山1丁目2-1</a>",
             images: ["./index_image/shop/11-nitori/1.jpg"]
-            /* images: ["./index_image/shop/11-nitori/1.jpg", "./index_image/shop/11-nitori/ニトリモール内部.jpg", "./index_image/shop/11-nitori/ニトリモール内部2.jpg"] */
         },
         "mandai": {
             title: "万代 枚方高野道店",
             description: "新鮮な食材からお惣菜、日用品まで幅広く揃うスーパーマーケット。<br>毎日の食料品の買い出しに便利で、お弁当やお惣菜も充実しているため、一人暮らしの学生にも嬉しいお店です！<br><br>住所：<a href='https://maps.app.goo.gl/GrG33bD9UkCp4Avv9' target='_blank' rel='noopener noreferrer'>〒573-1131 大阪府枚方市高野道1丁目23-10</a>",
             images: ["./index_image/shop/12-mandai/1.jpg"]
-        },
-
+        }
     };
 
     const markers = document.querySelectorAll('.location-marker');
@@ -346,7 +341,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeBtn = document.getElementById('modal-close-btn');
     const swiperWrapper = document.getElementById('modal-swiper-wrapper');
     const descriptionBox = document.getElementById('modal-description');
-    let modalSwiper;
+    let modalSwiper = null;
+
+    if (!modal || !modalMask || !swiperWrapper || !descriptionBox) {
+        console.error('モーダル用のHTML要素が見つかりません');
+        return;
+    }
 
     markers.forEach(marker => {
         marker.addEventListener('click', function(e) {
@@ -354,71 +354,65 @@ document.addEventListener('DOMContentLoaded', () => {
             const locationKey = this.getAttribute('data-location');
             const data = locationData[locationKey];
 
-            // データが登録されているマーカーをクリックした時だけ開く
-            if (data) {
-               // スライド（画像・動画）作成
-                swiperWrapper.innerHTML = '';
+            if (!data) return;
 
-                // media配列があれば使い、無ければ従来のimages配列を使う（過去の画像のみのスポットも動くようにする処理）
-                const mediaList = data.media || (data.images ? data.images.map(src => ({ type: 'image', src })) : []);
+            // スライド作成
+            swiperWrapper.innerHTML = '';
+            const mediaList = data.media || (data.images ? data.images.map(src => ({ type: 'image', src })) : []);
 
-                mediaList.forEach(item => {
-                    const slide = document.createElement('div');
-                    slide.className = 'swiper-slide';
+            mediaList.forEach(item => {
+                const slide = document.createElement('div');
+                slide.className = 'swiper-slide';
 
-                    if (item.type === 'image') {
-                        // 画像の場合
-                        slide.innerHTML = `<img src="${item.src}" alt="${data.title}">`;
-                    } else if (item.type === 'youtube') {
-                        // YouTube動画の場合
-                        slide.innerHTML = `
-                            <iframe 
-                                src="https://www.youtube-nocookie.com/embed/${item.id}" 
-                                title="YouTube video player" 
-                                frameborder="0" 
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                allowfullscreen>
-                            </iframe>`;
-                    }
-                    swiperWrapper.appendChild(slide);
-                });
+                if (item.type === 'image') {
+                    slide.innerHTML = `<img src="${item.src}" alt="${data.title}">`;
+                } else if (item.type === 'youtube') {
+                    slide.innerHTML = `
+                        <iframe 
+                            src="https://www.youtube-nocookie.com/embed/${item.id}" 
+                            title="YouTube video player" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>`;
+                }
+                swiperWrapper.appendChild(slide);
+            });
 
-                // テキスト作成
-                descriptionBox.innerHTML = `<h3>${data.title}</h3><p>${data.description}</p>`;
+            // テキスト作成
+            descriptionBox.innerHTML = `<h3>${data.title}</h3><p>${data.description}</p>`;
 
-                // モーダル表示
-                modal.classList.add('is-active');
-                modalMask.classList.add('is-active');
+            // モーダル表示
+            modal.classList.add('is-active');
+            modalMask.classList.add('is-active');
 
-                // Swiperリセット＆起動（自動スライド＆クリック対応）
-                if (modalSwiper) modalSwiper.destroy(true, true);
-                modalSwiper = new Swiper('.myLocationSwiper', {
-                    loop: true, // ループ再生
-                    autoplay: { delay: 3000, disableOnInteraction: false }, // 3秒で自動スライド
-                    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' }, // 矢印クリック
-                    pagination: { el: '.swiper-pagination', clickable: true }, // ドットクリック
-                });
+            // Swiperリセット＆起動
+            if (modalSwiper) {
+                modalSwiper.destroy(true, true);
             }
+            const hasMultipleSlides = mediaList.length > 1;
+            modalSwiper = new Swiper('.myLocationSwiper', {
+                loop: hasMultipleSlides,
+                autoplay: hasMultipleSlides ? { delay: 3000, disableOnInteraction: false } : false,
+                navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+                pagination: { el: '.swiper-pagination', clickable: true },
+            });
         });
     });
 
-    // 閉じる処理
+    // 閉じる処理（未定義エラーだった pageBackContainer を削除済み）
     const closeModal = () => {
         modal.classList.remove('is-active');
         modalMask.classList.remove('is-active');
-        if (modalSwiper) modalSwiper.autoplay.stop();
-
-        // ▼ すべてのマーカーから水色状態（active）を解除する
-        markers.forEach(marker => {
-            marker.classList.remove('active');
-        });
-
-        // ▼ ボタンの選択状態（フォーカス）を強制的に解除する
+        if (modalSwiper && modalSwiper.autoplay) {
+            modalSwiper.autoplay.stop();
+        }
+        markers.forEach(marker => marker.classList.remove('active'));
         if (document.activeElement) {
             document.activeElement.blur();
         }
     };
 
-    closeBtn.addEventListener('click', closeModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
     modalMask.addEventListener('click', closeModal);
 });
